@@ -8,6 +8,24 @@
 // chunk([1, 2, 3, 4, 5], 4) --> [[ 1, 2, 3, 4], [5]]
 // chunk([1, 2, 3, 4, 5], 10) --> [[ 1, 2, 3, 4, 5]]
 
-function chunk(array, size) {}
+function chunk(array, size) {
+  const res = [];
+  let nestRes = [];
+  let j = 0;
+  const loopSize = Math.ceil(array.length / size); // 3
+  for (let i = 0; i < loopSize; i++) {
+    // 0
+    while (nestRes.length < size && j < array.length) {
+      // true // true // false
+
+      // true j=0 // true j=1
+      nestRes.push(array[j]);
+      j++;
+    }
+    res.push(nestRes);
+    nestRes = [];
+  }
+  return res;
+}
 
 module.exports = chunk;
